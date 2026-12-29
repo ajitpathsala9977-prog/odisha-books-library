@@ -76,6 +76,9 @@ class LibraryViewModel(
     val catalogUrl: StateFlow<String> = preferences.catalogUrl
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AppConfig.DEFAULT_CATALOG_URL)
 
+    val whatsappNumber: StateFlow<String> = preferences.whatsappNumber
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AppConfig.WHATSAPP_NUMBER)
+
     private val _isSyncing = MutableStateFlow(false)
     val isSyncing: StateFlow<Boolean> = _isSyncing.asStateFlow()
 
@@ -150,6 +153,33 @@ class LibraryViewModel(
 
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch { preferences.setThemeMode(mode) }
+    }
+
+    fun setWhatsAppNumber(raw: String) {
+        viewModelScope.launch {
+            preferences.setWhatsAppNumber(raw)
+            val clean = raw.filter { it.isDigit() }
+            if (clean.length >= 8) {
+                _events.emit("WhatsApp number updated.")
+            } else {
+                _events.emit("Enter country code + number (digits only).")
+            }
+        }
+    }
+
+    fun configureFromGitHubInput(rawInput: String) {
+        val trimmed = rawInput.trim()
+        val url = when {
+            trimmed.startsWith("https://", ignoreCase = true) -> trimmed
+            trimmed.contains("/") -> {
+                val cleanPath = trimmed.removePrefix("github.com/").trim('/')
+                "https://raw.githubusercontent.com/$cleanPath/main/catalog.json"
+            }
+            trimmed.isNotBlank() ->
+                "https://raw.githubusercontent.com/$trimmed/odisha-books-library-data/main/catalog.json"
+            else -> AppConfig.DEFAULT_CATALOG_URL
+        }
+        syncCatalog(url)
     }
 
     fun showMessage(msg: String) {

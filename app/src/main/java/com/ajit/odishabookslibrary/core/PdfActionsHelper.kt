@@ -66,9 +66,10 @@ object PdfActionsHelper {
         }
     }
 
-    fun openWhatsApp(context: Context): Boolean {
-        if (AppConfig.isPlaceholderWhatsApp()) return false
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(AppConfig.WHATSAPP_URL))
+    fun openWhatsApp(context: Context, customNumber: String = AppConfig.WHATSAPP_NUMBER): Boolean {
+        val clean = customNumber.filter { it.isDigit() }
+        if (clean.length < 8) return false
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/$clean"))
         return runCatching {
             context.startActivity(intent)
             true

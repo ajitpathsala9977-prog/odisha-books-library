@@ -24,6 +24,7 @@ class AppPreferences(private val context: Context) {
         val CATALOG_URL = stringPreferencesKey("catalog_url")
         val LAST_SYNC_MILLIS = longPreferencesKey("last_sync_millis")
         val ANNOUNCEMENTS_JSON = stringPreferencesKey("announcements_json")
+        val WHATSAPP_NUMBER = stringPreferencesKey("whatsapp_number")
     }
 
     val themeMode: Flow<ThemeMode> = context.readerPrefs.data.map { prefs ->
@@ -43,6 +44,10 @@ class AppPreferences(private val context: Context) {
         prefs[Keys.ANNOUNCEMENTS_JSON].orEmpty()
     }
 
+    val whatsappNumber: Flow<String> = context.readerPrefs.data.map { prefs ->
+        prefs[Keys.WHATSAPP_NUMBER]?.takeIf { it.isNotBlank() } ?: AppConfig.WHATSAPP_NUMBER
+    }
+
     suspend fun setThemeMode(mode: ThemeMode) {
         context.readerPrefs.edit { it[Keys.THEME_MODE] = mode.name }
     }
@@ -59,6 +64,13 @@ class AppPreferences(private val context: Context) {
 
     suspend fun setAnnouncementsJson(raw: String) {
         context.readerPrefs.edit { it[Keys.ANNOUNCEMENTS_JSON] = raw }
+    }
+
+    suspend fun setWhatsAppNumber(number: String) {
+        val digitsOnly = number.filter { it.isDigit() }
+        context.readerPrefs.edit {
+            it[Keys.WHATSAPP_NUMBER] = digitsOnly.ifBlank { AppConfig.WHATSAPP_NUMBER }
+        }
     }
 
     suspend fun getCatalogUrlOnce(): String = catalogUrl.first()

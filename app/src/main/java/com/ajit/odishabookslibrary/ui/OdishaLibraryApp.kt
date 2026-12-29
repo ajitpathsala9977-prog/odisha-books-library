@@ -97,10 +97,12 @@ fun OdishaLibraryApp(viewModel: LibraryViewModel) {
     val downloadStates by viewModel.downloadStates.collectAsStateWithLifecycle()
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     val catalogUrl by viewModel.catalogUrl.collectAsStateWithLifecycle()
+    val whatsappNumber by viewModel.whatsappNumber.collectAsStateWithLifecycle()
     val isSyncing by viewModel.isSyncing.collectAsStateWithLifecycle()
     val isOnline by viewModel.isOnline.collectAsStateWithLifecycle()
 
     var showCatalogDialog by remember { mutableStateOf(false) }
+    var showWhatsAppDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         viewModel.events.collect { snackbarHostState.showSnackbar(it) }
@@ -261,8 +263,8 @@ fun OdishaLibraryApp(viewModel: LibraryViewModel) {
                         onConfigureUrlClick = { showCatalogDialog = true },
                         onSyncClick = { viewModel.syncCatalog() },
                         onWhatsAppClick = {
-                            if (!PdfActionsHelper.openWhatsApp(context)) {
-                                viewModel.showMessage(context.getString(R.string.whatsapp_unconfigured))
+                            if (!PdfActionsHelper.openWhatsApp(context, whatsappNumber)) {
+                                showWhatsAppDialog = true
                             }
                         },
                         onShareAppClick = { PdfActionsHelper.shareApp(context) },
@@ -427,17 +429,21 @@ fun OdishaLibraryApp(viewModel: LibraryViewModel) {
     }
 
     if (showCatalogDialog) {
-        var input by remember(catalogUrl) { mutableStateOf(catalogUrl) }
+        var input by remember(catalogUrl) {
+            mutableStateOf(
+                if (catalogUrl.contains("YOUR_GITHUB_USERNAME", ignoreCase = true)) "" else catalogUrl
+            )
+        }
         AlertDialog(
             onDismissRequest = { showCatalogDialog = false },
-            title = { Text(stringResource(R.string.dialog_catalog_title)) },
+            title = { Text("Connect GitHub Catalog") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.dialog_catalog_hint))
+                    Text("Enter just your GitHub username (uses /odisha-books-library-data/main/catalog.json) or paste a full HTTPS catalog.json URL.")
                     OutlinedTextField(
                         value = input,
                         onValueChange = { input = it },
-                        label = { Text("HTTPS catalog.json URL") },
+                        label = { Text("GitHub username or HTTPS URL") },
                         maxLines = 3,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -449,7 +455,7 @@ fun OdishaLibraryApp(viewModel: LibraryViewModel) {
                 TextButton(
                     onClick = {
                         showCatalogDialog = false
-                        viewModel.syncCatalog(input)
+                        viewModel.configureFromGitHubInput(input)
                     },
                     modifier = Modifier.testTag("catalog_url_save")
                 ) {
@@ -458,6 +464,46 @@ fun OdishaLibraryApp(viewModel: LibraryViewModel) {
             },
             dismissButton = {
                 TextButton(onClick = { showCatalogDialog = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
+    }
+
+    if (showWhatsAppDialog) {
+        var numberInput by remember(whatsappNumber) {
+            mutableStateOf(whatsappNumber.filter { it.isDigit() })
+        }
+        AlertDialog(
+            onDismissRequest = { showWhatsAppDialog = false },
+            title = { Text("Set WhatsApp Support Number") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Enter your full WhatsApp number with country code (digits only, e.g., 919876543210).")
+                    OutlinedTextField(
+                        value = numberInput,
+                        onValueChange = { s -> numberInput = s.filter { it.isDigit() } },
+                        label = { Text("Country code + number") },
+                        singleLine = true,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("whatsapp_number_input")
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showWhatsAppDialog = false
+                        viewModel.setWhatsAppNumber(numberInput)
+                    },
+                    modifier = Modifier.testTag("whatsapp_number_save")
+                ) {
+                    Text("Save")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showWhatsAppDialog = false }) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }
