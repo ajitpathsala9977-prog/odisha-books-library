@@ -1,0 +1,6 @@
+{
+  "name": "Odisha Books Library",
+  "description": "Independent offline-first reader for self-uploaded educational PDFs with dynamic catalog.json sync, local Room caching, SHA-256 verification, and vertical PdfRenderer viewing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

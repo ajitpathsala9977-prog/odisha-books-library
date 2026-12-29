@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-29",
+  "announcement": {
+    "enabled": false,
+    "title": "",
+    "url": ""
+  },
+  "categories": [
+    {
+      "id": "syllabus",
+      "title": "Syllabus",
+      "classes": [
+        {
+          "id": "class-9",
+          "title": "Class 9",
+          "subjects": [
+            {
+              "id": "english",
+              "title": "English",
+              "items": [
+                {
+                  "id": "c9-eng-01",
+                  "title": "Chapter 01",
+                  "sizeBytes": 1840000,
+                  "sha256": "<optional-lowercase-hex>",
+                  "pdfUrl": "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/odisha-books-library-data/main/pdfs/syllabus/class-9/english/chapter-01.pdf"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+<resources>
+    <string name="app_name">Odisha Books Library</string>
+
+    <!-- Bottom Navigation Tabs -->
+    <string name="tab_library">Library</string>
+    <string name="tab_saved">Saved</string>
+    <string name="tab_info">Info</string>
+
+    <!-- Common Actions -->
+    <string name="action_back">Back</string>
+    <string name="action_search_hint">Search categories, classes, subjects, PDFs…</string>
+    <string name="action_clear_search">Clear search</string>
+    <string name="action_save_pdf">Save</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_clear_all">Clear All</string>
+    <string name="action_share">Share</string>
+    <string name="action_open_external">Open externally</string>
+    <string name="action_zoom">Zoom</string>
+    <string name="action_bookmark">Bookmark</string>
+    <string name="action_pages">Pages</string>
+    <string name="action_refresh">Sync Catalog</string>
+    <string name="action_configure_url">Configure Catalog URL</string>
+    <string name="action_save_url">Save &amp; Sync</string>
+    <string name="action_close">Close</string>
+
+    <!-- Status Labels -->
+    <string name="status_online">Online</string>
+    <string name="status_cached_offline">Cached Offline</string>
+    <string name="status_saved_offline">Offline</string>
+    <string name="status_verified">Verified</string>
+    <string name="status_syncing">Syncing…</string>
+
+    <!-- Empty States -->
+    <string name="empty_catalog_title">Connect your catalog.json</string>
+    <string name="empty_catalog_body">All categories, classes, subjects, and PDF links load dynamically from your own HTTPS catalog.json. No textbooks or chapters are hardcoded in this app.</string>
+    <string name="empty_list_title">No items in this section yet</string>
+    <string name="empty_list_body">Add entries under this section in your catalog.json file, then tap Sync Catalog to refresh.</string>
+    <string name="empty_search_title">No matching results</string>
+    <string name="empty_search_body">Try searching with a different keyword in English, Odia, Hindi, or Sanskrit.</string>
+    <string name="empty_saved_title">No offline PDFs saved yet</string>
+    <string name="empty_saved_body">Tap Save beside any PDF in the Library tab to store a verified copy for offline reading.</string>
+
+    <!-- Saved Tab -->
+    <string name="saved_storage_used">Storage Used</string>
+    <string name="saved_file_count">%1$d saved offline</string>
+
+    <!-- Info Tab -->
+    <string name="info_updates_title">Updates</string>
+    <string name="info_no_updates">No announcements in the active catalog.</string>
+    <string name="info_catalog_source_title">Catalog Source</string>
+    <string name="info_whatsapp_title">WhatsApp Support</string>
+    <string name="info_whatsapp_subtitle">Open direct chat for study help or PDF requests</string>
+    <string name="info_share_title">Share App</string>
+    <string name="info_share_subtitle">Recommend Odisha Books Library to classmates</string>
+    <string name="info_appearance_title">Appearance</string>
+    <string name="info_theme_system">System</string>
+    <string name="info_theme_light">Light</string>
+    <string name="info_theme_dark">Dark</string>
+    <string name="info_rights_title">Rights &amp; Licensing Notice &amp; Privacy</string>
+    <string name="info_rights_body">Odisha Books Library is an independent reader for self-uploaded educational PDFs. All content belongs to the catalog owner and respective authors. This build runs ad-free and requests zero broad storage permissions.</string>
+    <string name="info_storage_note">Downloaded PDFs are verified (non-empty, PDF header, and optional SHA-256) and stored strictly in app-private storage (filesDir/books/). Files open directly offline without any network check.</string>
+    <string name="info_privacy_note">Bookmarks, theme preference, cached catalog metadata, and saved PDFs stay exclusively on your device. External network requests happen only when syncing catalog.json or downloading a PDF you explicitly select.</string>
+    <string name="info_version">Version 1.0 • Ad-free build</string>
+    <string name="whatsapp_unconfigured">Replace YOUR_WHATSAPP_NUMBER in AppConfig.kt to enable WhatsApp support.</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_delete_title">Delete local copy?</string>
+    <string name="dialog_delete_body">Remove \"%1$s\" from offline storage? You can save it again whenever online.</string>
+    <string name="dialog_clear_all_title">Clear all offline PDFs?</string>
+    <string name="dialog_clear_all_body">This deletes all saved PDFs and bookmarks, freeing %1$s of device storage.</string>
+    <string name="dialog_catalog_title">Remote catalog.json URL</string>
+    <string name="dialog_catalog_hint">Paste your HTTPS raw GitHub catalog.json URL. The catalog is cached locally in Room so browsing stays available in Airplane Mode.</string>
+    <string name="dialog_bookmarks_title">Bookmarks &amp; Jump to Page</string>
+</resources>

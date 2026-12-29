@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "id": "welcome-01",
+      "title": "Library Sync Ready",
+      "message": "Add new PDFs under pdfs/<category>/<class>/<subject>/ and update catalog.json to publish them to the app.",
+      "date": "2026-12-29",
+      "url": ""
+    }
+  ]
+}
